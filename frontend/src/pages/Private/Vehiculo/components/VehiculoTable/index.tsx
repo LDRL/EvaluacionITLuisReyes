@@ -1,0 +1,1 @@
+export { default as VehiculoTable } from './VehiculoTable';
