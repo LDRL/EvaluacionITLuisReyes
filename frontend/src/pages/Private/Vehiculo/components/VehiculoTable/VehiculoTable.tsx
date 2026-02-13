@@ -55,6 +55,56 @@ const ListOfVehiculos: React.FC = () => {
             ),
         },
         {
+            field: 'capacidad_m3',
+            headerName: 'Capacidad M3',
+            sortable:false,
+            flex: 1,
+            disableColumnMenu: true,
+            renderCell: (params: GridRenderCellParams) => (
+                <div style={{ display: isMobile ? 'block' : 'inline' }}>{params.value}</div>
+            ),
+        },
+        {
+            field: 'consumo_combustible_km',
+            headerName: 'Consumo combustible',
+            sortable:false,
+            flex: 1,
+            disableColumnMenu: true,
+            renderCell: (params: GridRenderCellParams) => (
+                <div style={{ display: isMobile ? 'block' : 'inline' }}>{params.value}</div>
+            ),
+        },
+        {
+            field: 'costo_depreciacion_km',
+            headerName: 'Costo depreciación',
+            sortable:false,
+            flex: 1,
+            disableColumnMenu: true,
+            renderCell: (params: GridRenderCellParams) => (
+                <div style={{ display: isMobile ? 'block' : 'inline' }}>{params.value}</div>
+            ),
+        },
+        {
+            field: 'tipo_carga',
+            headerName: 'Tipo carga',
+            sortable:false,
+            flex: 1,
+            disableColumnMenu: true,
+            renderCell: (params: GridRenderCellParams) => (
+                <div style={{ display: isMobile ? 'block' : 'inline' }}>{params.value}</div>
+            ),
+        },
+        {
+            field: 'region_actual',
+            headerName: 'Región',
+            sortable:false,
+            flex: 1,
+            disableColumnMenu: true,
+            renderCell: (params: GridRenderCellParams) => (
+                <div style={{ display: isMobile ? 'block' : 'inline' }}>{params.value}</div>
+            ),
+        },        
+        {
             field: 'actions',
             type: 'actions',
             sortable: false,
@@ -71,7 +121,6 @@ const ListOfVehiculos: React.FC = () => {
             ),
         },
     ];
-
 
     if (isLoading) {
         return <Loading loading={isLoading}/>;

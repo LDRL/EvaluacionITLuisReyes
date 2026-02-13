@@ -3,6 +3,7 @@ import ProductionQuantityLimitsIcon from '@mui/icons-material/ProductionQuantity
 import CategoryIcon from '@mui/icons-material/Category';
 import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import PersonIcon from '@mui/icons-material/Person';
+import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 
 export const DesplegableUser = [
   {
@@ -54,6 +55,13 @@ export const LinksArray = [
     icon: <ManageAccountsIcon />,
     to: "/private/client",
     path: "/private/client",
+    role: [1,2]
+  },
+  {
+    label: "Cotizaciones",
+    icon: <ShoppingBagIcon />,
+    to: "/private/cotizacion",
+    path: "/private/cotizacion",
     role: [1,2]
   },
 

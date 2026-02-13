@@ -11,3 +11,4 @@ class Conductor(Base):
     telefono = Column(String(13))
     estado = Column(String(15)) ## Disponible, En servicio
     tipo = Column(String(15)) ## Conductor o ayudante
+    codigo_empleado = Column(String(20))

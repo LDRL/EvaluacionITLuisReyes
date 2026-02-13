@@ -4,15 +4,17 @@ import RoutersWitNotFound from '../../utils/routers-with-not-found.utility'
 import { lazy } from 'react'
 import { VehiculoCreate } from './Vehiculo'
 import { ConductorCreate } from './Conductor'
-
 import { ClientCreate } from './Client'
 import { UserCreate } from './User'
+
+import { CotizacionCreate } from './Cotizacion'
 
 
 const Dashboard = lazy(() => import('./Dashboard/Dashboard'))
 const Vehiculo = lazy(() => import('./Vehiculo/Vehiculo'))
 const Client = lazy(() => import('../Private/Client/Client'))
 const Conductor = lazy(() => import('./Conductor/Conductor'))
+const Cotizacion = lazy(() => import('./Cotizacion/Cotizacion'))
 
 
 const User = lazy(() => import('../Private/User/User'))
@@ -46,6 +48,9 @@ function Private() {
           <Route path={PrivateRoutes.CONDUCTOR} element={<Conductor />} />
           <Route path={PrivateRoutes.CONDUCTOR_CREATE} element={<ConductorCreate />} />
           <Route path={PrivateRoutes.CONDUCTOR_EDIT} element={<ConductorCreate />} />
+
+          <Route path={PrivateRoutes.COTIZACION} element={<Cotizacion />} />
+          <Route path={PrivateRoutes.COTIZACION_CREATE} element={<CotizacionCreate />} />
 
           <Route path={PrivateRoutes.USER} element={<User />} />
           <Route path={PrivateRoutes.USER_CREATE} element={<UserCreate />} />

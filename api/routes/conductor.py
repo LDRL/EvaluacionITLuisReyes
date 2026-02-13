@@ -31,7 +31,8 @@ async def listar_conductores(
             apellido=c.apellido,
             telefono=c.telefono,
             estado=c.estado,
-            tipo=c.tipo
+            tipo=c.tipo,
+            codigo_empleado = c.codigo_empleado
         )
         for c in conductores[start:end]
     ]
@@ -60,7 +61,8 @@ async def listar_solo_conductores(db: AsyncSession = Depends(get_db)):
             apellido=c.apellido,
             telefono=c.telefono,
             estado=c.estado,
-            tipo=c.tipo
+            tipo=c.tipo,
+            codigo_empleado = c.codigo_empleado
         )
         for c in conductores
     ]
@@ -90,7 +92,8 @@ async def listar_solo_ayudantes(db: AsyncSession = Depends(get_db)):
             apellido=a.apellido,
             telefono=a.telefono,
             estado=a.estado,
-            tipo=a.tipo
+            tipo=a.tipo,
+            codigo_empleado = c.codigo_empleado
         )
         for a in ayudantes
     ]

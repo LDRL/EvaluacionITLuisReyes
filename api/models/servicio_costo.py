@@ -6,7 +6,6 @@ class ServicioCosto(Base):
     __tablename__ = "servicio_costo"
 
     id = Column(Integer, primary_key=True, index=True)
-    ##id_servicio
     id_servicio = Column(Integer, ForeignKey("servicio.id"))
     servicio = relationship("Servicio")
     combustible = Column(Float)

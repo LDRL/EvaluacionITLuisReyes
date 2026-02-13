@@ -93,7 +93,7 @@ const VehiculoCreate: React.FC = () => {
       )}
 
       <CardForm
-        titulo='Marca'
+        titulo='Vehiculo'
         subtitulo={subtitulo}
       >
         <LoadMask/>

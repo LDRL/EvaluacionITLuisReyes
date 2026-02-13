@@ -10,6 +10,7 @@ class ConductorBase(BaseModel):
     telefono: str
     estado: str   # "Disponible", "En servicio"
     tipo: str     # "Conductor" o "Ayudante"
+    codigo_empleado: str
 
 # -------------------------------
 # Schema para crear conductor

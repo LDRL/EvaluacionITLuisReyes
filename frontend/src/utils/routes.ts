@@ -19,6 +19,10 @@ export const PrivateRoutes = {
     CONDUCTOR_CREATE: 'conductor/create',
     CONDUCTOR_EDIT: 'conductor/:id/editar',
 
+    COTIZACION: 'cotizacion',
+    COTIZACION_CREATE: 'cotizacion/create',
+    COTIZACION_EDIT: 'cotizacion/:id/editar',
+
     USER: 'user',
     USER_CREATE: 'user/create',
     USER_EDIT: 'user/:id/editar',

@@ -1,26 +1,29 @@
 from pydantic import BaseModel, Field
 from datetime import date
 
-class CotizacionSchema(BaseModel):
-    capacidad_requerida: float = Field(..., gt=0)
-    tipo_carga_id: int = Field(..., gt=0)   # 👈 ahora es ID
-    fecha: date
+class VerificarDisponibilidadSchema(BaseModel):
+    placa: str
+    id_region_origen: int = Field(..., gt=0)
+    id_region_destino: int = Field(..., gt=0)
+    id_tipo_carga: int = Field(..., gt=0)
+    fecha_solicitada: date
     distancia: float = Field(..., gt=0)
-    viaticos: float = Field(default=0, ge=0)
-    peajes: float = Field(default=0, ge=0)
-    porcentaje_cliente: float = Field(..., ge=0, le=100)
 
+    # Configuración para Pydantic V2
     model_config = {
-        "from_attributes": True,
+        "from_attributes": True,  # reemplaza orm_mode
         "json_schema_extra": {
             "example": {
-                "capacidad_requerida": 20,
-                "tipo_carga_id": 1,
-                "fecha": "2026-02-20",
-                "distancia": 150,
-                "viaticos": 5000,
-                "peajes": 2000,
-                "porcentaje_cliente": 15
+                "placa": "MB1043",
+                "id_region_origen": 2,
+                "id_region_destino": 3,
+                "id_tipo_carga": 1,
+                "fecha_solicitada": "2026-02-20",
+                "distancia": 150
             }
         }
     }
+
+class VerificarDisponibilidadPilotoSchema(BaseModel):
+    codigo_empleado: str
+    fecha_solicitada: date

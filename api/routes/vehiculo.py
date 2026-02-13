@@ -86,3 +86,33 @@ async def listar_vehiculos(
         currentPage=page,
         totalPages=totalPages
     )
+
+@router.get("/placa/{placa}", response_model=VehiculoRespuesta)
+async def obtener_vehiculo_por_placa(
+    placa: str,
+    db: AsyncSession = Depends(get_db)
+):
+    result = await db.execute(
+        select(Vehiculo)
+        .options(
+            selectinload(Vehiculo.tipo_carga),
+            selectinload(Vehiculo.region_actual)
+        )
+        .where(Vehiculo.placa == placa)
+    )
+
+    vehiculo = result.scalars().first()
+
+    if not vehiculo:
+        raise HTTPException(status_code=404, detail="Vehículo no encontrado")
+
+    return VehiculoRespuesta(
+        id=vehiculo.id,
+        placa=vehiculo.placa,
+        capacidad_m3=vehiculo.capacidad_m3,
+        consumo_combustible_km=vehiculo.consumo_combustible_km,
+        costo_depreciacion_km=vehiculo.costo_depreciacion_km,
+        disponible=vehiculo.disponible,
+        tipo_carga=vehiculo.tipo_carga.nombre,
+        region_actual=vehiculo.region_actual.nombre
+    )

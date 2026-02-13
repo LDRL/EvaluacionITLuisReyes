@@ -29,7 +29,7 @@ AsyncSessionLocal = sessionmaker(
 # Base declarativa para los modelos
 Base = declarative_base()
 
-# Dependencia de FastAPI para obtener sesión
+
 async def get_db():
     async with AsyncSessionLocal() as session:
         yield session

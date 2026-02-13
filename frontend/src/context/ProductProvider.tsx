@@ -7,6 +7,8 @@ import { Conductor, ConductorState, EmptyConductorState } from "@/pages/Private/
 
 import { EmptyUserState, User, UserState } from "@/pages/Private/User";
 
+import { CotizacionState } from "../models/cotizacion.type";
+
 interface SidebarInfo{
     state: boolean
 }
@@ -65,6 +67,12 @@ interface ContextProps {
     editUser: (client: User | null) => void;
     clearUser: () => void;
     setSearchUser: (search: string) => void;
+
+    //Cotizacion
+
+    cotizacion: CotizacionState | null;
+    setCotizacion: React.Dispatch<React.SetStateAction<CotizacionState | null>>;
+    clearCotizacion: () => void;
 }
 
 
@@ -224,6 +232,8 @@ const ProductProvider = ({children}: ProviderProps) => {
         }));
     };
 
+    const [cotizacion, setCotizacion] = useState<CotizacionState | null>(null);
+    const clearCotizacion = () => setCotizacion(null);
 
     return (
         <ProductContext.Provider value={{ sidebarState, createSidebar, updateSidebar, resetSidebar,
@@ -233,7 +243,8 @@ const ProductProvider = ({children}: ProviderProps) => {
             setTotal, 
             clientState, editClient,clearClient,setSearchClient,
             conductorState, editConductor,clearConductor,setSearchConductor,
-            userState, editUser,clearUser,setSearchUser
+            userState, editUser,clearUser,setSearchUser,
+            cotizacion,setCotizacion,clearCotizacion
         }}>
             {children}
         </ProductContext.Provider>

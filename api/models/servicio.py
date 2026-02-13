@@ -14,7 +14,7 @@ class Servicio(Base):
     id_region_destino = Column(Integer, ForeignKey('regiones.id'))
     distancia = Column(Float)
     costo_total = Column(Float)
-    esado = Column(String)
+    estado = Column(String)
 
 ##id_servicio
 ##id_cliente
